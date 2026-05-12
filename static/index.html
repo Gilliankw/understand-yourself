@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>理解你自己 — 人格命运与潜力挖掘</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:        #1e1b18;
+      --ink-light:  #5a5248;
+      --ink-muted:  #9e9690;
+      --gold:       #b08d57;
+      --gold-light: #d4b483;
+      --gold-pale:  #f5ede0;
+      --surface:    #fdfbf8;
+      --surface-2:  #f7f3ec;
+      --border:     #e8e0d4;
+      --border-soft:#f0ebe2;
+      --white:      #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: var(--surface);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Header ─────────────────────────────────────────────────────── */
+    header {
+      position: relative;
+      overflow: hidden;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      padding: 4rem 2rem 3.2rem;
+    }
+
+    /* subtle constellation dots */
+    header::before {
+      content: "✦  ·  ✦  ·  ✦  ·  ✦  ·  ✦  ·  ✦  ·  ✦";
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.6em;
+      color: var(--gold-light);
+      opacity: 0.55;
+      margin-bottom: 1.6rem;
+    }
+
+    .header-eyebrow {
+      font-family: "Noto Serif SC", serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+      font-weight: 400;
+    }
+
+    header h1 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 2.6rem;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: var(--ink);
+      margin-bottom: 0.8rem;
+      line-height: 1.3;
+    }
+
+    header h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .header-sub {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.12em;
+      font-weight: 300;
+    }
+
+    /* ─── Layout ──────────────────────────────────────────────────────── */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 2.8rem 1.4rem 4rem;
+    }
+
+    /* ─── Section title ───────────────────────────────────────────────── */
+    .section-label {
+      font-family: "Noto Serif SC", serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .section-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ─── Card ────────────────────────────────────────────────────────── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem 2rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 16px rgba(176,141,87,0.05), 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    /* ─── Form ────────────────────────────────────────────────────────── */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .form-group label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .form-group input,
+    .form-group select {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.62rem 0.85rem;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: var(--surface);
+      color: var(--ink);
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(176,141,87,0.1);
+    }
+    .form-group input::placeholder { color: var(--ink-muted); font-size: 0.85rem; }
+
+    /* select arrow */
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: "▾";
+      position: absolute;
+      right: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      pointer-events: none;
+    }
+
+    /* ─── City autocomplete ───────────────────────────────────────────── */
+    .city-wrapper { position: relative; }
+    #city-suggestions {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0; right: 0;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-height: 220px;
+      overflow-y: auto;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+    #city-suggestions div {
+      padding: 0.55rem 0.9rem;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: var(--ink-light);
+      transition: background 0.15s;
+    }
+    #city-suggestions div:first-child { border-radius: 12px 12px 0 0; }
+    #city-suggestions div:last-child  { border-radius: 0 0 12px 12px; }
+    #city-suggestions div:hover { background: var(--gold-pale); color: var(--gold); }
+
+    .latlng-toggle {
+      font-size: 0.75rem;
+      color: var(--gold);
+      cursor: pointer;
+      margin-top: 0.4rem;
+      display: inline-block;
+      letter-spacing: 0.03em;
+      border-bottom: 1px dashed var(--gold-light);
+    }
+    .latlng-toggle:hover { opacity: 0.75; }
+    .latlng-row {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 0.9rem;
+    }
+    .latlng-row.visible { display: grid; }
+
+    /* ─── Context questions ───────────────────────────────────────────── */
+    #ctx-questions {
+      margin-top: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .ctx-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.75rem 1rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold-light);
+      border-radius: 0 10px 10px 0;
+      animation: fadeIn 0.2s ease;
+    }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:none; } }
+    .ctx-row label {
+      font-size: 0.8rem;
+      color: var(--ink-light);
+      white-space: nowrap;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    .ctx-row .select-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+    .ctx-row select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.85rem;
+      font-family: inherit;
+      background: var(--white);
+      color: var(--ink);
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .ctx-row select:focus { border-color: var(--gold); }
+
+    /* ─── Date row ────────────────────────────────────────────────────── */
+    .date-row {
+      display: grid;
+      grid-template-columns: 2fr 1.5fr 1.5fr;
+      gap: 0.4rem;
+    }
+    .date-row.time-row { grid-template-columns: 1fr 1fr; }
+
+    /* ─── Topic chips ─────────────────────────────────────────────────── */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.6rem;
+      margin-bottom: 0.6rem;
+    }
+    .topic-chip {
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.45rem 0.2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--ink-light);
+      user-select: none;
+      letter-spacing: 0.04em;
+      background: var(--surface);
+    }
+    .topic-chip:hover {
+      border-color: var(--gold-light);
+      color: var(--gold);
+      background: var(--gold-pale);
+    }
+    .topic-chip.selected {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--white);
+      box-shadow: 0 2px 10px rgba(176,141,87,0.3);
+    }
+    .topic-hint {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      margin-top: 0.2rem;
+    }
+
+    /* ─── Button ──────────────────────────────────────────────────────── */
+    .btn-analyze {
+      width: 100%;
+      padding: 0.95rem;
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-family: "Noto Serif SC", serif;
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      margin-top: 1.1rem;
+      box-shadow: 0 4px 16px rgba(176,141,87,0.25);
+    }
+    .btn-analyze:hover:not(:disabled) {
+      background: #9a7a48;
+      box-shadow: 0 6px 20px rgba(176,141,87,0.35);
+      transform: translateY(-1px);
+    }
+    .btn-analyze:active:not(:disabled) { transform: translateY(0); }
+    .btn-analyze:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    /* ─── Loading ─────────────────────────────────────────────────────── */
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+    .spinner-wrap {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 1.2rem;
+    }
+    .spinner {
+      width: 48px; height: 48px;
+      border: 2px solid var(--border);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 1s ease-in-out infinite;
+    }
+    .spinner-dot {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading p {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.1em;
+    }
+    .loading small {
+      display: block;
+      margin-top: 0.4rem;
+      font-size: 0.73rem;
+      color: var(--border);
+    }
+
+    /* ─── Report ──────────────────────────────────────────────────────── */
+    #report-section { display: none; }
+
+    .report-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.4rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .report-meta h2 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: 0.08em;
+    }
+    .report-meta span {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.1em;
+      background: var(--surface-2);
+      padding: 0.25rem 0.7rem;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+    }
+
+    /* ── Report tabs ── */
+    .report-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0;
+    }
+    .report-tab {
+      padding: 0.55rem 1.2rem;
+      font-size: 0.82rem;
+      font-family: "Noto Serif SC", serif;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      user-select: none;
+      margin-bottom: -1px;
+    }
+    .report-tab:hover { color: var(--gold); }
+    .report-tab.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+      font-weight: 500;
+    }
+
+    /* ── topic block (each domain gets its own card) ── */
+    .report-topic-block {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 1.4rem;
+      background: var(--white);
+      box-shadow: 0 2px 12px rgba(176,141,87,0.06);
+    }
+    .report-topic-block-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 1.4rem;
+      background: linear-gradient(135deg, var(--gold-pale) 0%, #fdf8f0 100%);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .report-topic-block-icon {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .report-topic-block-title {
+      font-family: "Noto Serif SC", serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: 0.08em;
+    }
+    .report-topic-block-body {
+      padding: 1.4rem 1.6rem 1rem;
+    }
+
+    /* ── report body ── */
+    .report-body {
+      font-size: 0.92rem;
+      line-height: 1.95;
+      color: var(--ink-light);
+    }
+
+    /* numbered section blocks: ## 1 title */
+    .report-section-block {
+      margin: 0 0 1.6rem;
+    }
+    .report-section-block:first-child { margin-top: 0; }
+
+    .report-section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .report-section-num {
+      flex-shrink: 0;
+      width: 1.8rem;
+      height: 1.8rem;
+      border-radius: 50%;
+      background: var(--gold-pale);
+      border: 1.5px solid var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Noto Serif SC", serif;
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-weight: 500;
+    }
+    .report-section-title {
+      font-family: "Noto Serif SC", serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: 0.05em;
+      line-height: 1.4;
+    }
+    /* non-numbered h2 (fallback) */
+    .report-body h2 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: 0.05em;
+      margin: 1.6rem 0 0.8rem;
+    }
+    .report-body h2:first-child { margin-top: 0; }
+
+    /* section content wrapper */
+    .report-section-content {
+      padding-left: 2.55rem;
+    }
+
+    .report-body p {
+      margin: 0.5rem 0;
+      color: var(--ink-light);
+      line-height: 1.95;
+    }
+    /* first paragraph in a section — slightly darker, acts as lead */
+    .report-section-content > p:first-child {
+      color: var(--ink);
+      font-weight: 400;
+    }
+
+    /* bullet lists */
+    .report-body ul {
+      list-style: none;
+      padding: 0;
+      margin: 0.6rem 0;
+    }
+    .report-body ul li {
+      position: relative;
+      padding-left: 1.1rem;
+      margin: 0.45rem 0;
+      color: var(--ink-light);
+      line-height: 1.85;
+    }
+    .report-body ul li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.68em;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold-light);
+    }
+
+    /* numbered lists */
+    .report-body ol {
+      list-style: none;
+      padding: 0;
+      margin: 0.6rem 0;
+      counter-reset: report-ol;
+    }
+    .report-body ol li {
+      position: relative;
+      padding-left: 1.6rem;
+      margin: 0.5rem 0;
+      color: var(--ink-light);
+      line-height: 1.85;
+      counter-increment: report-ol;
+    }
+    .report-body ol li::before {
+      content: counter(report-ol);
+      position: absolute;
+      left: 0;
+      top: 0.05em;
+      width: 1.1rem;
+      height: 1.1rem;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      color: var(--gold);
+      font-family: "Noto Serif SC", serif;
+      text-align: center;
+      line-height: 1.1rem;
+    }
+
+    .report-body strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* details / footnote */
+    .report-body details {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold-light);
+      border-radius: 0 10px 10px 0;
+      padding: 0.65rem 1rem;
+      margin: 0.9rem 0;
+      background: var(--surface-2);
+    }
+    .report-body summary {
+      cursor: pointer;
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      font-weight: 500;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .report-body summary::-webkit-details-marker { display: none; }
+    .report-body summary::before {
+      content: "▸";
+      font-size: 0.65rem;
+      transition: transform 0.2s;
+    }
+    .report-body details[open] summary::before { transform: rotate(90deg); }
+    .report-body details[open] summary { margin-bottom: 0.55rem; }
+    .report-body details p,
+    .report-body details pre {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.75;
+      margin: 0.2rem 0;
+      font-family: inherit;
+      white-space: pre-wrap;
+    }
+
+    /* section separator */
+    .report-sep {
+      border: none;
+      border-top: 1px solid var(--border-soft);
+      margin: 1.4rem 0;
+    }
+
+    /* ─── Error ───────────────────────────────────────────────────────── */
+    .error-msg {
+      background: #fff8f6;
+      border: 1px solid #f5d0c8;
+      color: #8b3a2a;
+      border-radius: 10px;
+      padding: 0.7rem 1rem;
+      font-size: 0.83rem;
+      margin-top: 0.8rem;
+      display: none;
+      letter-spacing: 0.03em;
+    }
+
+    /* ─── Divider ─────────────────────────────────────────────────────── */
+    .ornament {
+      text-align: center;
+      color: var(--gold-light);
+      font-size: 0.65rem;
+      letter-spacing: 0.5em;
+      margin: 0.2rem 0 1rem;
+      opacity: 0.6;
+    }
+
+    /* ─── Responsive ──────────────────────────────────────────────────── */
+    @media (max-width: 520px) {
+      header h1 { font-size: 1.9rem; }
+      .form-row  { grid-template-columns: 1fr; }
+      .topics-grid { grid-template-columns: repeat(3, 1fr); }
+      .card { padding: 1.5rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ─────────────────────────────────────────────────────────── -->
+<header>
+  <p class="header-eyebrow">Natal Chart · Insight · Self-Discovery</p>
+  <h1>理解<em>你</em>自己</h1>
+  <p class="header-sub">人格命运与潜力挖掘 &nbsp;·&nbsp; 完整星盘推理</p>
+</header>
+
+<!-- ── Main ───────────────────────────────────────────────────────────── -->
+<div class="container">
+
+  <!-- Birth info -->
+  <div class="card">
+    <p class="section-label">出生信息</p>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>出生日期</label>
+        <div class="date-row">
+          <div class="select-wrap">
+            <select id="birth-year"><option value="">年</option></select>
+          </div>
+          <div class="select-wrap">
+            <select id="birth-month">
+              <option value="">月</option>
+              <option value="01">1月</option><option value="02">2月</option>
+              <option value="03">3月</option><option value="04">4月</option>
+              <option value="05">5月</option><option value="06">6月</option>
+              <option value="07">7月</option><option value="08">8月</option>
+              <option value="09">9月</option><option value="10">10月</option>
+              <option value="11">11月</option><option value="12">12月</option>
+            </select>
+          </div>
+          <div class="select-wrap">
+            <select id="birth-day"><option value="">日</option></select>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>出生时间</label>
+        <div class="date-row time-row">
+          <div class="select-wrap">
+            <select id="birth-hour"><option value="">时</option></select>
+          </div>
+          <div class="select-wrap">
+            <select id="birth-minute"><option value="">分</option></select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-bottom:0.5rem;">
+      <label>出生城市</label>
+      <div class="city-wrapper">
+        <input type="text" id="city-input"
+               placeholder="输入城市名，如：上海、东京、纽约…"
+               autocomplete="off" />
+        <div id="city-suggestions"></div>
+      </div>
+      <span class="latlng-toggle" onclick="toggleLatlng()">找不到城市？手动输入经纬度</span>
+      <div class="latlng-row" id="latlng-row">
+        <div class="form-group">
+          <label>纬度</label>
+          <input type="number" id="latitude" step="0.0001" placeholder="如 31.2304" />
+        </div>
+        <div class="form-group">
+          <label>经度</label>
+          <input type="number" id="longitude" step="0.0001" placeholder="如 121.4737" />
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row" style="margin-top:1rem;">
+      <div class="form-group">
+        <label>性别（可选）</label>
+        <div class="select-wrap">
+          <select id="gender">
+            <option value="">不填写</option>
+            <option value="女">女</option>
+            <option value="男">男</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row" style="margin-top:0.8rem;">
+      <div class="form-group">
+        <label>DeepSeek API Key（必填）</label>
+        <input type="password" id="deepseek-api-key" placeholder="sk-..." />
+      </div>
+      <div class="form-group">
+        <label>Kimi API Key（可选）</label>
+        <input type="password" id="kimi-api-key" placeholder="sk-..." />
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic selection -->
+  <div class="card">
+    <p class="section-label">选择领域</p>
+    <div class="topics-grid" id="topics-grid">
+      <div class="topic-chip" data-key="love">恋爱</div>
+      <div class="topic-chip" data-key="marriage">婚姻</div>
+      <div class="topic-chip" data-key="work">工作</div>
+      <div class="topic-chip" data-key="career">事业</div>
+      <div class="topic-chip" data-key="wealth">财富</div>
+      <div class="topic-chip" data-key="study">学习</div>
+      <div class="topic-chip" data-key="family">家庭</div>
+      <div class="topic-chip" data-key="social">社交</div>
+      <div class="topic-chip" data-key="transformation">兴趣特长</div>
+      <div class="topic-chip" data-key="health">健康</div>
+    </div>
+    <p class="topic-hint">可多选，每个领域单独解读</p>
+
+    <!-- dynamic context questions -->
+    <div id="ctx-questions"></div>
+
+    <div class="error-msg" id="error-msg"></div>
+    <button class="btn-analyze" id="analyze-btn" onclick="analyze()">
+      开始解读
+    </button>
+    <button class="btn-analyze" id="quick-analyze-btn" onclick="analyzeByBirthDateOnly()" style="margin-top:0.7rem;background:#c7a06a;">
+      仅用出生年月日快速查询模块
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading" id="loading">
+    <div class="spinner-wrap">
+      <div class="spinner"></div>
+      <div class="spinner-dot"></div>
+    </div>
+    <p>正在解读你的星盘…</p>
+    <small>通常需要 10–30 秒</small>
+  </div>
+
+  <!-- Report -->
+  <div class="card" id="report-section">
+    <div class="report-meta">
+      <h2 id="report-title">解读报告</h2>
+      <span id="report-date"></span>
+    </div>
+    <!-- Tab switcher -->
+    <div class="report-tabs">
+      <div class="report-tab active" id="tab-plain" onclick="switchTab('plain')">通俗解读</div>
+      <div class="report-tab" id="tab-pro" onclick="switchTab('pro')">专业解读</div>
+    </div>
+    <!-- Tab content -->
+    <div class="report-body" id="report-content-plain"></div>
+    <div class="report-body" id="report-content-pro" style="display:none;"></div>
+  </div>
+
+  <p class="ornament">✦ &nbsp; ✦ &nbsp; ✦</p>
+
+</div>
+
+<!-- ── Script ──────────────────────────────────────────────────────────── -->
+<script>
+  // ── Build date / time dropdowns ───────────────────────────────────────
+  (function initDateSelects() {
+    // Years: 1930 → current year
+    const yearSel = document.getElementById('birth-year');
+    const now = new Date().getFullYear();
+    for (let y = now; y >= 1930; y--) {
+      const o = document.createElement('option');
+      o.value = String(y); o.textContent = y + '年';
+      yearSel.appendChild(o);
+    }
+    // Days 1-31
+    const daySel = document.getElementById('birth-day');
+    for (let d = 1; d <= 31; d++) {
+      const o = document.createElement('option');
+      o.value = String(d).padStart(2, '0');
+      o.textContent = d + '日';
+      daySel.appendChild(o);
+    }
+    // Hours 0-23
+    const hourSel = document.getElementById('birth-hour');
+    for (let h = 0; h <= 23; h++) {
+      const o = document.createElement('option');
+      o.value = String(h).padStart(2, '0');
+      o.textContent = h + '时';
+      hourSel.appendChild(o);
+    }
+    // Minutes: every 5 min
+    const minSel = document.getElementById('birth-minute');
+    for (let m = 0; m <= 55; m += 5) {
+      const o = document.createElement('option');
+      o.value = String(m).padStart(2, '0');
+      o.textContent = m + '分';
+      minSel.appendChild(o);
+    }
+    // add :00 if not already included (it is — 0 min = 00)
+  })();
+
+  // ── City autocomplete ──────────────────────────────────────────────────
+  let allCities = [];
+
+  async function loadCities() {
+    try {
+      const res = await fetch('/api/cities');
+      const data = await res.json();
+      allCities = data.cities || [];
+    } catch (e) { console.warn('City list load failed', e); }
+  }
+  loadCities();
+
+  const cityInput   = document.getElementById('city-input');
+  const suggestions = document.getElementById('city-suggestions');
+
+  cityInput.addEventListener('input', () => {
+    const q = cityInput.value.trim();
+    if (!q) { suggestions.style.display = 'none'; return; }
+    const matches = allCities.filter(c => c.includes(q)).slice(0, 10);
+    if (!matches.length) { suggestions.style.display = 'none'; return; }
+    suggestions.innerHTML = matches
+      .map(c => `<div onclick="selectCity('${c}')">${c}</div>`)
+      .join('');
+    suggestions.style.display = 'block';
+  });
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.city-wrapper')) suggestions.style.display = 'none';
+  });
+
+  function selectCity(name) {
+    cityInput.value = name;
+    suggestions.style.display = 'none';
+  }
+
+  function toggleLatlng() {
+    document.getElementById('latlng-row').classList.toggle('visible');
+  }
+
+  // ── Topic chips + dynamic context questions ───────────────────────────
+  const CTX_DEFS = {
+    marriage: {
+      id: 'ctx-marriage',
+      label: '当前婚恋状态',
+      options: [
+        { value: '',    text: '不填写' },
+        { value: '未婚',  text: '未婚' },
+        { value: '恋爱中', text: '恋爱中' },
+        { value: '已婚',  text: '已婚' },
+        { value: '离异',  text: '离异 / 分手后' },
+      ],
+    },
+    work: {
+      id: 'ctx-work',
+      label: '我最想了解的工作问题',
+      options: [
+        { value: '',                  text: '不填写' },
+        { value: '想找到合适的工作',    text: '想找到合适的工作' },
+        { value: '希望职场晋升发展',    text: '希望职场晋升发展' },
+        { value: '工作与生活难以平衡',  text: '工作与生活难以平衡' },
+        { value: '考虑转行或换赛道',    text: '考虑转行或换赛道' },
+        { value: '其他工作问题',        text: '其他工作问题' },
+      ],
+    },
+  };
+
+  function refreshCtxQuestions() {
+    const selected = new Set(
+      [...document.querySelectorAll('.topic-chip.selected')].map(c => c.dataset.key)
+    );
+    const container = document.getElementById('ctx-questions');
+    // add missing rows, remove stale ones
+    Object.entries(CTX_DEFS).forEach(([key, def]) => {
+      const existing = document.getElementById(def.id);
+      if (selected.has(key)) {
+        if (!existing) {
+          const row = document.createElement('div');
+          row.className = 'ctx-row';
+          row.id = def.id;
+          row.innerHTML = `
+            <label>${def.label}</label>
+            <div class="select-wrap">
+              <select id="${def.id}-sel">
+                ${def.options.map(o => `<option value="${o.value}">${o.text}</option>`).join('')}
+              </select>
+            </div>`;
+          container.appendChild(row);
+        }
+      } else {
+        if (existing) existing.remove();
+      }
+    });
+  }
+
+  document.querySelectorAll('.topic-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      chip.classList.toggle('selected');
+      refreshCtxQuestions();
+    });
+  });
+
+  // ── Analyze ────────────────────────────────────────────────────────────
+  async function analyze() {
+    const y  = document.getElementById('birth-year').value;
+    const mo = document.getElementById('birth-month').value;
+    const d  = document.getElementById('birth-day').value;
+    const h  = document.getElementById('birth-hour').value;
+    const mi = document.getElementById('birth-minute').value;
+
+    const birthDate = (y && mo && d)  ? `${y}-${mo}-${d}`  : '';
+    const birthTime = (h !== '' && mi !== '') ? `${h}:${mi}` : '';
+
+    const city      = cityInput.value.trim();
+    const latVal    = document.getElementById('latitude').value;
+    const lngVal    = document.getElementById('longitude').value;
+    const gender    = document.getElementById('gender').value;
+    const deepseekApiKey = document.getElementById('deepseek-api-key').value.trim();
+    const kimiApiKey = document.getElementById('kimi-api-key').value.trim();
+    const topics    = [...document.querySelectorAll('.topic-chip.selected')]
+                        .map(c => c.dataset.key);
+
+    const errorEl = document.getElementById('error-msg');
+    errorEl.style.display = 'none';
+
+    if (!birthDate)                        { showError('请选择完整的出生日期（年/月/日）'); return; }
+    if (!birthTime)                        { showError('请选择出生时间（时/分）'); return; }
+    if (!city && (!latVal || !lngVal))     { showError('请输入出生城市，或填写经纬度'); return; }
+    if (!topics.length)                    { showError('请至少选择一个分析领域'); return; }
+    if (!deepseekApiKey)                   { showError('请填写 DeepSeek API Key'); return; }
+
+    const payload = { birth_date: birthDate, birth_time: birthTime, topics };
+    if (city) { payload.city = city; }
+    else { payload.latitude = parseFloat(latVal); payload.longitude = parseFloat(lngVal); }
+    if (gender) payload.gender = gender;
+    payload.deepseek_api_key = deepseekApiKey;
+    if (kimiApiKey) payload.kimi_api_key = kimiApiKey;
+
+    // context
+    const ctx = {};
+    const mSel = document.getElementById('ctx-marriage-sel');
+    if (mSel && mSel.value) ctx.marriage_status = mSel.value;
+    const wSel = document.getElementById('ctx-work-sel');
+    if (wSel && wSel.value) ctx.work_intention = wSel.value;
+    if (Object.keys(ctx).length) payload.context = ctx;
+
+    document.getElementById('loading').style.display = 'block';
+    document.getElementById('report-section').style.display = 'none';
+    document.getElementById('analyze-btn').disabled = true;
+    document.getElementById('quick-analyze-btn').disabled = true;
+
+    try {
+      const res  = await fetch('/api/analyze', {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) { showError(data.detail || '分析失败，请重试'); return; }
+      showReport(data.report, data.report_plain, data.topics);
+    } catch (e) {
+      showError('网络错误，请检查连接后重试');
+    } finally {
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('analyze-btn').disabled = false;
+      document.getElementById('quick-analyze-btn').disabled = false;
+    }
+  }
+
+  async function analyzeByBirthDateOnly() {
+    const y  = document.getElementById('birth-year').value;
+    const mo = document.getElementById('birth-month').value;
+    const d  = document.getElementById('birth-day').value;
+    const h  = document.getElementById('birth-hour').value;
+    const mi = document.getElementById('birth-minute').value;
+    const deepseekApiKey = document.getElementById('deepseek-api-key').value.trim();
+    const kimiApiKey = document.getElementById('kimi-api-key').value.trim();
+    const topics = [...document.querySelectorAll('.topic-chip.selected')]
+                      .map(c => c.dataset.key);
+    const birthDate = (y && mo && d) ? `${y}-${mo}-${d}` : '';
+    const fallbackTime = (h !== '' && mi !== '') ? `${h}:${mi}` : '12:00';
+
+    if (!birthDate)        { showError('请选择完整的出生日期（年/月/日）'); return; }
+    if (!topics.length)    { showError('请至少选择一个分析领域'); return; }
+    if (!deepseekApiKey)   { showError('请填写 DeepSeek API Key'); return; }
+
+    const payload = {
+      birth_date: birthDate,
+      topics,
+      birth_time: fallbackTime,
+      timezone: 'UTC',
+      deepseek_api_key: deepseekApiKey,
+    };
+    if (kimiApiKey) payload.kimi_api_key = kimiApiKey;
+
+    document.getElementById('loading').style.display = 'block';
+    document.getElementById('report-section').style.display = 'none';
+    document.getElementById('analyze-btn').disabled = true;
+    document.getElementById('quick-analyze-btn').disabled = true;
+
+    try {
+      const res  = await fetch('/api/analyze-by-birthdate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) { showError(data.detail || '分析失败，请重试'); return; }
+      showReport(data.report, data.report_plain, data.topics);
+    } catch (e) {
+      showError('网络错误，请检查连接后重试');
+    } finally {
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('analyze-btn').disabled = false;
+      document.getElementById('quick-analyze-btn').disabled = false;
+    }
+  }
+
+  function showError(msg) {
+    const el = document.getElementById('error-msg');
+    el.textContent = msg;
+    el.style.display = 'block';
+  }
+
+  const LABELS = {
+    love:'恋爱', marriage:'婚姻', work:'工作', career:'事业',
+    wealth:'财富', study:'学习', family:'家庭', social:'社交',
+    transformation:'兴趣特长', health:'健康',
+  };
+
+  // ── Tab switching ──────────────────────────────────────────────────────
+  function switchTab(which) {
+    const plainContent = document.getElementById('report-content-plain');
+    const proContent   = document.getElementById('report-content-pro');
+    const tabPlain     = document.getElementById('tab-plain');
+    const tabPro       = document.getElementById('tab-pro');
+
+    if (which === 'plain') {
+      plainContent.style.display = 'block';
+      proContent.style.display   = 'none';
+      tabPlain.classList.add('active');
+      tabPro.classList.remove('active');
+    } else {
+      plainContent.style.display = 'none';
+      proContent.style.display   = 'block';
+      tabPlain.classList.remove('active');
+      tabPro.classList.add('active');
+    }
+  }
+
+  function showReport(textPro, textPlain, topics) {
+    const topicStr = (topics||[]).map(k => LABELS[k]||k).join(' · ');
+    document.getElementById('report-title').textContent = topicStr + ' · 解读';
+    document.getElementById('report-date').textContent =
+      new Date().toLocaleDateString('zh-CN', { year:'numeric', month:'long', day:'numeric' });
+
+    document.getElementById('report-content-plain').innerHTML = renderReport(textPlain || textPro);
+    document.getElementById('report-content-pro').innerHTML   = renderReport(textPro);
+
+    // Reset to plain tab
+    switchTab('plain');
+
+    document.getElementById('report-section').style.display = 'block';
+    document.getElementById('report-section')
+      .scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ── Report rendering ──────────────────────────────────────────────────
+
+  function renderReport(rawText) {
+    if (!rawText) return '';
+
+    // 1. Split out <details> blocks to preserve them verbatim
+    const DETAIL_PH = '\x00DETAIL\x00';
+    const detailBlocks = [];
+    const text = rawText.replace(/<details[\s\S]*?<\/details>/g, m => {
+      detailBlocks.push(m);
+      return DETAIL_PH + (detailBlocks.length - 1) + '\x00';
+    });
+
+    // 2. Split by --- into topic blocks
+    const topicChunks = text.split(/^-{3,}\s*$/m).map(s => s.trim()).filter(Boolean);
+
+    let html;
+    if (topicChunks.length > 1) {
+      // Multi-topic: each chunk becomes a card
+      html = topicChunks.map(chunk => {
+        // Extract the ## title as the card header
+        const titleMatch = chunk.match(/^##\s+(.+?)(\n|$)/m);
+        const title = titleMatch
+          ? titleMatch[1].replace(/【|】/g, '').trim()
+          : '';
+        const bodyText = titleMatch
+          ? chunk.slice(chunk.indexOf('\n')).trim()
+          : chunk;
+
+        const bodyHtml = bodyText.split(/^(?=#{2,3} )/m).map(p => renderPart(p.trim())).join('');
+
+        return `<div class="report-topic-block">
+          <div class="report-topic-block-header">
+            <div class="report-topic-block-icon"></div>
+            <div class="report-topic-block-title">${escHtml(title)}</div>
+          </div>
+          <div class="report-topic-block-body">${bodyHtml}</div>
+        </div>`;
+      }).join('');
+    } else {
+      // Single topic: render normally
+      html = text.split(/^(?=#{1,3} )/m).map(p => renderPart(p.trim())).join('');
+    }
+
+    // 3. Restore <details> blocks
+    return html.replace(/\x00DETAIL\x00(\d+)\x00/g, (_, i) => detailBlocks[+i]);
+  }
+
+  function renderPart(part) {
+    part = part.trim();
+    if (!part) return '';
+
+    // ### sub-heading
+    const subMatch = part.match(/^### (.+)\n?([\s\S]*)$/);
+    if (subMatch) {
+      const title = subMatch[1].replace(/【|】/g, '').trim();
+      const body  = subMatch[2].trim();
+      return `<div class="report-section-block">
+        <div class="report-section-header">
+          <div class="report-section-title" style="font-size:0.88rem;color:var(--ink-light);">${escHtml(title)}</div>
+        </div>
+        <div class="report-section-content">${blockToHtml(body)}</div>
+      </div>`;
+    }
+
+    // ## main heading
+    const mainMatch = part.match(/^## (.+)\n?([\s\S]*)$/);
+    if (mainMatch) {
+      const rawTitle = mainMatch[1].replace(/【|】/g, '').trim();
+      const body     = mainMatch[2].trim();
+      // detect leading number e.g. "1 领域内的特殊结构"
+      const numMatch = rawTitle.match(/^(\d+)\s+(.+)$/);
+      let header;
+      if (numMatch) {
+        header = `
+          <div class="report-section-header">
+            <div class="report-section-num">${numMatch[1]}</div>
+            <div class="report-section-title">${escHtml(numMatch[2])}</div>
+          </div>`;
+      } else {
+        header = `
+          <div class="report-section-header">
+            <div class="report-section-title">${escHtml(rawTitle)}</div>
+          </div>`;
+      }
+      return `<div class="report-section-block">
+        ${header}
+        <div class="report-section-content">${blockToHtml(body)}</div>
+      </div>`;
+    }
+
+    // Content before any heading
+    return `<div class="report-section-block"><div class="report-section-content">${blockToHtml(part)}</div></div>`;
+  }
+
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function blockToHtml(text) {
+    if (!text.trim()) return '';
+    // inline: bold
+    const inline = s => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+    // Split into lines, group into paragraphs / lists
+    const lines = text.split('\n');
+    const out = [];
+    let ulBuf = [];
+    let olBuf = [];
+
+    function flushUl() {
+      if (!ulBuf.length) return;
+      out.push('<ul>' + ulBuf.map(l => `<li>${inline(l)}</li>`).join('') + '</ul>');
+      ulBuf = [];
+    }
+    function flushOl() {
+      if (!olBuf.length) return;
+      out.push('<ol>' + olBuf.map(l => `<li>${inline(l)}</li>`).join('') + '</ol>');
+      olBuf = [];
+    }
+
+    let paraLines = [];
+    function flushPara() {
+      if (!paraLines.length) return;
+      const joined = paraLines.join(' ').trim();
+      if (joined) out.push(`<p>${inline(joined)}</p>`);
+      paraLines = [];
+    }
+
+    for (const rawLine of lines) {
+      const line = rawLine.trimEnd();
+      // bullet list
+      if (/^[•·\-\*] /.test(line)) {
+        flushPara(); flushOl();
+        ulBuf.push(line.replace(/^[•·\-\*] /, ''));
+        continue;
+      }
+      // numbered list
+      if (/^\d+[\.、] /.test(line)) {
+        flushPara(); flushUl();
+        olBuf.push(line.replace(/^\d+[\.、] /, ''));
+        continue;
+      }
+      // blank line → flush paragraph
+      if (!line.trim()) {
+        flushUl(); flushOl(); flushPara();
+        continue;
+      }
+      // ordinary text
+      flushUl(); flushOl();
+      paraLines.push(line.trim());
+    }
+    flushUl(); flushOl(); flushPara();
+    return out.join('\n');
+  }
+</script>
+</body>
+</html>
